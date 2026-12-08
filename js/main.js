@@ -7,11 +7,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.35;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0d1016);
-scene.fog = new THREE.Fog(0x0d1016, 22, 55);
+scene.background = new THREE.Color(0x2a3140);
+scene.fog = new THREE.Fog(0x2a3140, 28, 70);
 
 const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 120);
 camera.position.set(8.2, 3.4, 9.5);
@@ -23,16 +23,16 @@ controls.minDistance = 3.2;
 controls.maxDistance = 28;
 
 // Lighting
-scene.add(new THREE.HemisphereLight(0x99aabb, 0x1a1e26, 0.45));
-const key = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(new THREE.HemisphereLight(0xc8d4e0, 0x3a4250, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
 key.position.set(6, 10, 8);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 scene.add(key);
-const fill = new THREE.DirectionalLight(0x6688bb, 0.45);
+const fill = new THREE.DirectionalLight(0x99bbdd, 0.8);
 fill.position.set(-8, 3, -5);
 scene.add(fill);
-const rim = new THREE.DirectionalLight(0xffaa77, 0.25);
+const rim = new THREE.DirectionalLight(0xffcc99, 0.45);
 rim.position.set(2, -1, -10);
 scene.add(rim);
 
@@ -265,7 +265,7 @@ airParticles.visible = false;
 engine.add(airParticles);
 
 // Ground
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x12161c, roughness: 0.92 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x3a4250, roughness: 0.88 }));
 ground.rotation.x = -Math.PI / 2;
 ground.position.y = -2.2;
 ground.receiveShadow = true;
