@@ -25,12 +25,18 @@ canvas { display:block; width:100%; height:100%; }
 .b b { font-weight:500; margin-left:4px; }
 #explodeRow { display:flex; align-items:center; gap:10px; font-size:13px; }
 #explode { flex:1; accent-color:var(--accent); }
-#card { position:absolute; top:80px; right:16px; width:min(92vw,340px); background:var(--panel); backdrop-filter:blur(10px); border-radius:14px; border:1px solid #ffffff22; padding:14px; display:none; max-height:70vh; overflow:auto; }
-#card h2 { font-size:16px; margin-bottom:6px; color:var(--accent); }
-#card p { font-size:13.5px; line-height:1.45; opacity:0.92; }
-#card .note { font-size:11px; opacity:0.55; margin-top:10px; }
-#hint { position:absolute; bottom:180px; left:16px; background:#0008; padding:8px 12px; border-radius:8px; font-size:12px; opacity:0.7; max-width:280px; }
-@media (max-width:700px) { #panel { bottom:8px; } #card { top:auto; bottom:220px; right:8px; left:8px; width:auto; } }
+#card { position:absolute; top:70px; left:12px; width:min(88vw,320px); background:var(--panel); backdrop-filter:blur(10px); border-radius:14px; border:1px solid #ffffff22; padding:14px 14px 12px; display:none; max-height:55vh; overflow:auto; z-index:10; }
+#card h2 { font-size:15px; margin-bottom:6px; color:var(--accent); padding-right:28px; }
+#card p { font-size:13px; line-height:1.45; opacity:0.92; }
+#card .note { font-size:11px; opacity:0.55; margin-top:8px; }
+#closeCard { position:absolute; top:8px; right:10px; background:none; border:none; color:#fff; font-size:20px; cursor:pointer; line-height:1; opacity:0.7; }
+#closeCard:hover { opacity:1; }
+#hint { position:absolute; bottom:190px; left:16px; background:#0008; padding:8px 12px; border-radius:8px; font-size:12px; opacity:0.65; max-width:260px; pointer-events:none; }
+@media (max-width:700px) { 
+  #panel { bottom:8px; } 
+  #card { top:auto; bottom:200px; left:8px; right:8px; width:auto; max-height:38vh; } 
+  #hint { display:none; }
+}
 </style>
 </head>
 <body>
@@ -43,6 +49,7 @@ canvas { display:block; width:100%; height:100%; }
     </div>
   </div>
   <div id="card">
+    <button id="closeCard">×</button>
     <h2 id="cTitle">Select a component</h2>
     <p id="cDesc">Tap or click any part of the engine for nomenclature and theory of operation.</p>
     <div class="note">Approximate geometry based on public sources. Internal routing schematic.</div>
